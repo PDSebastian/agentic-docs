@@ -164,7 +164,7 @@ Fiecare se face prin `feature-az`. Ordinea e cea din planul tău.
 
 ### Mai departe în planul tău
 
-F9–F17 (MCP, al doilea serviciu, Spring AI, Kafka, tracing, Keycloak, Kong) nu au încă pași: fiecare cere o lecție care nu există încă. Vin când se ține lecția, în aceeași formă: lecția, apoi `feature-az`, apoi „Gata când” din plan.
+F9–F17 (MCP, al doilea serviciu, Spring AI, Kafka, tracing, Keycloak, nginx ca poartă) nu au încă pași: fiecare cere o lecție care nu există încă. Vin când se ține lecția, în aceeași formă: lecția, apoi `feature-az`, apoi „Gata când” din plan.
 
 ## Ce urmează
 
