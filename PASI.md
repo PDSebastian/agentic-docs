@@ -192,5 +192,6 @@ Se fac după C.2. Aici school e sursa: în `solar-sync-broker` nicio listă din 
 
 ## Ce urmează
 
-- F3–F5 din planul tău (doar ce știi): subagenți `builder` + `tester`, apoi workflow.
-- Keycloak, client + Playwright, nginx, MCP, RAG în school și library, fiecare după lecția ei: hook-urile rămase, plugin + review în CI.
+- `PASI-2.md`: închizi F1, gărzile, apoi F3–F5 din planul tău cu `builder` + `tester`, workflow și `ops-builder`. Primii doi pași de acolo (D.1, D.2) îi poți face imediat după A.
+- `PASI-3.md`: trusa ca plugin, review în CI, ecranele din planul tău.
+- `PASI-4.md`: restul din school și library, în ordinea lecțiilor.
