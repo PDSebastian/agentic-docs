@@ -1,6 +1,6 @@
 # Curs agentic — ce ai de făcut
 
-Scopul: înveți să scoți unelte AI (skill-uri, subagenți, hook-uri) dintr-un proiect care le are deja și să le folosești în proiectele tale. Le scoți din `agentic-online-shop` și le folosești în `agentic-online-school` și `agentic-online-library`. Nu scrii cod de mână; agentul scrie, tu ceri, verifici și decizi. Pașii sunt în `PASI.md`.
+Scopul: înveți să scoți unelte AI (skill-uri, subagenți, hook-uri) dintr-un proiect care le are deja și să le folosești în proiectele tale. Le scoți din `agentic-online-shop` și le folosești în `solar-sync-broker`, `agentic-online-school` și `agentic-online-library`. La primele unelte ți se spune ce scoți; apoi primești doar problema și alegi tu unealta. Nu scrii cod de mână; agentul scrie, tu ceri, verifici și decizi. Pașii sunt în `PASI.md`.
 
 ## Cum merge
 
@@ -22,21 +22,25 @@ Scopul: înveți să scoți unelte AI (skill-uri, subagenți, hook-uri) dintr-un
 
 ## Traseul
 
-| Pas | Ce scoatem | De ce | Unde o folosești |
-|---|---|---|---|
-| Start | harta `CLAUDE.md` | Claude trebuie să știe ce e modelul (doar citit) și ce construiești | trusa |
-| 1 | skill `spring-endpoint` | F1 pas cu pas, câte un commit pe pas, nu dintr-o bucată | school (`Course`), library (`Book`): F1, partea 1 |
-| 2 | subagent `reviewer` | codul îl verifică cine nu l-a scris: entitatea față de migrare și de `STRUCTURA_BD.md` | school, library: F1, partea 1 |
-| 3 | hook-uri `guard-secrets`, `guard-git` | fără parole în `.env` scrise de agent, fără commit direct pe `main` | school, library |
+| Pas | Ce scoți | Din (model) | De ce | Unde o aplici |
+|---|---|---|---|---|
+| Pregătirea | hărțile `CLAUDE.md` | — | Claude știe ce e modelul și ce construiești | trusa, solar |
+| 1 | skill `spring-endpoint` | `dba80c1`, `7d8ddc7`, `3be7d84`, `74f6ad7` | F1 pas cu pas, un commit pe pas | solar (`POST /api/v1/users`), school (`Course`), library (`Book`) |
+| 2 | subagent `reviewer` | `deff11d`, `6834631`, `74f6ad7`, `dba80c1` | codul îl verifică cine nu l-a scris | solar (cele 14 `hasAuthority`), school, library |
+| 3 | garda de secrete (tipul îl alegi tu) | `9642335`, `.gitignore`, `.env.example` | fără secrete în cod sau în `.env` scrise de agent | solar (`application.yml`), library (`.env`) |
+| 4 | garda de git (doar problema) | — (modelul n-are) | fără commit pe `main` / `master`, fără mesaje „fix …” | solar, school |
+| 5 | doar sarcina: închizi F1 | — | decizi tu dacă îți trebuie o unealtă nouă | solar, PR #5 |
 
 ## Ce știi → ce e nou
 
 | Pas | Tehnologie nouă | Unealtă AI nouă | Dificultate |
 |---|---|---|---|
-| Start | — | — | 1/5 |
+| Pregătirea | — | — | 1/5 |
 | 1 | — (Flyway V1, JPA, Mockito, `Clock` injectat; Boot 4.1 din lecția `spring-flyway`) | skill scos dintr-un exemplu din model, folosit pe un proiect gol | 2/5 |
 | 2 | — | subagent care doar citește, probat cu o greșeală pusă de tine | 2/5 |
-| 3 | — | hook care chiar blochează (ale tale ratează `git -C` sau doar avertizează) | 2/5 |
+| 3 | — | hook ales de tine, care chiar blochează | 2/5 |
+| 4 | — | unealtă fără exemplu în model: sursa și tipul le alegi tu | 3/5 |
+| 5 | — (F1 din planul tău) | recunoști singur ce merită o unealtă | 3/5 |
 
 ## Pe disc
 
@@ -56,7 +60,7 @@ Fiecare proiect e repo separat (`git -C agentic-online-school …`); lista albă
 
 ## Ce ai deja
 
-- 10 skill-uri, 4 agenți, 2 hook-uri Python, CI de validare. Rămân cum sunt; o piesă e reluată doar la pasul unde apare nevoia ei. În fișa de acum: `new-spring-feature` → `spring-endpoint` (pasul 1), `spring-reviewer` → `reviewer` (pasul 2), `secret_scan.py` → `guard-secrets` și `guard.py` → `guard-git` (pasul 3); conținutul nou vine din model, numele vechi pleacă cu `git mv`.
+- 10 skill-uri, 4 agenți, 2 hook-uri Python, CI de validare. Rămân cum sunt; o piesă e reluată doar la pasul unde apare nevoia ei. În fișa de acum: `new-spring-feature` → `spring-endpoint` (pasul 1), `spring-reviewer` → `reviewer` (pasul 2), `secret_scan.py` → `guard-secrets` (pasul 3) și `guard.py` → `guard-git` (pasul 4); conținutul nou vine din model, numele vechi pleacă cu `git mv`.
 - Două piese pe aceeași sarcină nu rămân: una singură, cu `git mv`.
 - Dacă un skill vechi îți strică un pas (se încarcă și spune altceva decât `CLAUDE.md`-ul proiectului), îi pui prin prompt `disable-model-invocation: true` în frontmatter și îl notezi în PR. Atât, până la pasul lui.
 
