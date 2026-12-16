@@ -8,7 +8,7 @@ Scopul: înveți să scoți unelte AI (skill-uri, subagenți, hook-uri) dintr-un
 2. **Unealta o scoți din model.** `agentic-online-shop` are deja tehnologiile cursului, construite pas cu pas: fiecare pas e un commit pe care îl citești (`git -C agentic-online-shop show --stat <commit>`). Din exemplul potrivit ceri lui Claude unealta.
 3. **O folosești în `agentic-online-school`, apoi în `agentic-online-library`.** O unealtă e gata doar după ce a mers în amândouă. Ce ai explicat în plus în library față de school lipsește din unealtă: o repari pe ea.
 4. **Unealta descrie procesul; convențiile vin din proiect.** Pachetele, forma erorilor, baza testelor și versiunile stau în `CLAUDE.md`-ul fiecărui proiect, nu în unealtă.
-5. **Agentul lucrează doar pe ce știi tu.** În fișă sunt doar pașii pe care îi poți face acum. Ce din model cere ceva ce n-ai învățat încă (Keycloak, `ProblemDetail`, Testcontainers) nu intră în unealtă. Agentul nu aduce niciodată el o tehnologie nouă.
+5. **Agentul lucrează doar pe ce știi tu.** Pașii care cer o lecție încep cu „Înainte: lecția …”: nu-i începi până n-ai făcut lecția cu Bogdan. Ce din model cere ceva ce n-ai învățat încă (Keycloak, `ProblemDetail`, Testcontainers) nu intră în unealtă. Agentul nu aduce niciodată el o tehnologie nouă.
 6. **Modelul nu se modifică.** Îl citești, nu scrii în el.
 
 ## Reguli de lucru
@@ -22,14 +22,39 @@ Scopul: înveți să scoți unelte AI (skill-uri, subagenți, hook-uri) dintr-un
 
 ## Traseul
 
-| Pas | Ce scoți | Din (model) | De ce | Unde o aplici |
-|---|---|---|---|---|
-| Pregătirea | hărțile `CLAUDE.md` | — | Claude știe ce e modelul și ce construiești | trusa, solar |
-| 1 | skill `spring-endpoint` | `dba80c1`, `7d8ddc7`, `3be7d84`, `74f6ad7` | F1 pas cu pas, un commit pe pas | solar (`POST /api/v1/users`), school (`Course`), library (`Book`) |
-| 2 | subagent `reviewer` | `deff11d`, `6834631`, `74f6ad7`, `dba80c1` | codul îl verifică cine nu l-a scris | solar (cele 14 `hasAuthority`), school, library |
-| 3 | garda de secrete (tipul îl alegi tu) | `9642335`, `.gitignore`, `.env.example` | fără secrete în cod sau în `.env` scrise de agent | solar (`application.yml`), library (`.env`) |
-| 4 | garda de git (doar problema) | — (modelul n-are) | fără commit pe `main` / `master`, fără mesaje „fix …” | solar, school |
-| 5 | doar sarcina: închizi F1 | — | decizi tu dacă îți trebuie o unealtă nouă | solar, PR #5 |
+De la pasul 7 încolo, numele uneltei e răspunsul pe care îl verifică „Gata când”: îl afli abia după ce ai ales tu.
+
+| Pas | Ce scoți / ce faci | Din (model) | Unde o aplici |
+|---|---|---|---|
+| Pregătirea | hărțile `CLAUDE.md` | — | trusa, solar |
+| 1 | skill `spring-endpoint` | `dba80c1`, `7d8ddc7`, `3be7d84`, `74f6ad7` | solar (`POST /api/v1/users`), school (`Course`), library (`Book`) |
+| 2 | subagent `reviewer` | `deff11d`, `6834631`, `74f6ad7`, `dba80c1` | solar (cele 14 `hasAuthority`), school, library |
+| 3 | garda de secrete (tipul îl alegi tu) | `9642335`, `.gitignore`, `.env.example` | solar (`application.yml`), library (`.env`) |
+| 4 | garda de git (doar problema) | — (din `guard.py`) | solar, school |
+| 5 | lecția `spring-flyway` ex. 4–8 | — | `spring-flyway` |
+| 6 | închizi F1, un singur `V1__schema.sql` (doar sarcina) | — | solar, PR #5 |
+| 7 | garda de migrări | `db/migration` V1–V6, `1ca15cc` | solar F2, school, library |
+| 8 | subagent `builder` | `beb30ce`, `6cf0417` | solar F3, school F2 partea 1 |
+| 9 | subagent `tester` (doar problema) | commit-urile doar de teste | solar F3, school F2 partea 1 |
+| 10 | workflow `feature-az` (doar sarcina) | — (lanțul tău din F4) | solar F4, F5 |
+| 11 | subagent `ops-builder` | `76aed66`, `a7810a6`, `f246249`, `c047bec`, `9642335` | solar, livrarea F1–F5 |
+| 12 | skill `angular-screen` (după `angular-api-calls` 8a–8e) | `63a9765` | solar U1: login, Casa mea, comandă |
+| 13 | subagent `client-builder` (doar sarcina) | — | solar U1: istoric |
+| 14 | plugin `agentic-toolkit` (după `claude-ai/plugins`) | — | toate trei |
+| 15 | review în CI (doar problema) | `290a49c` | solar, school, library |
+| 16 | F1 partea 2 (după `ProblemDetail`) | `3be7d84` | school, library |
+| 17 | teste pe MySQL real (după `spring-testcontainers`) | `382220a` | solar F6, school, library |
+| 18 | căutarea paginată (după paginare + many-to-many) | `fa2861d`, `c91fe80` | school, library F2 |
+| 19 | Keycloak (după `spring-security-keycloak`) | `1ca15cc`, `0aa7f9f`, `3cf4c9e` | school, library F3a |
+| 20 | „doar ale mele” | `6cf0417` | school, library F3b; solar |
+| 21 | înscrieri, împrumuturi (după tranzacții + `@Lock`) | `6cf0417` | school, library F4 |
+| 22 | U1 cu rute + Playwright (după lecțiile Angular) | — | solar U1 |
+| 23 | clientul school / library (după OIDC + PKCE) | `63a9765`, `5fd4b0d` | school, library U-a, U-b |
+| 24 | nginx ca intrare unică (după `devops/nginx` terminată) | `0aa7f9f`, `2abec75`, `cfafb72` | school, library O; solar U1 pe EC2 |
+| 25 | Claude Code ca client MCP (după `claude-ai/mcp`) | `661d300` | school, library F5 |
+| 26 | asistentul RAG + trusa ca întreg (după RAG) | `6a6fed6` | school, library F6 |
+| 27 | logare și metrici (după lecțiile lor) | `89b06f7`, `a6dbb3d` | solar F7, F8 |
+| 28 | F9–F17, U2–U4 (după lecția fiecăruia) | — | solar |
 
 ## Ce știi → ce e nou
 
@@ -40,7 +65,10 @@ Scopul: înveți să scoți unelte AI (skill-uri, subagenți, hook-uri) dintr-un
 | 2 | — | subagent care doar citește, probat cu o greșeală pusă de tine | 2/5 |
 | 3 | — | hook ales de tine, care chiar blochează | 2/5 |
 | 4 | — | unealtă fără exemplu în model: sursa și tipul le alegi tu | 3/5 |
-| 5 | — (F1 din planul tău) | recunoști singur ce merită o unealtă | 3/5 |
+| 5 | `spring-flyway` ex. 4–8 (cu Bogdan) | — | 2/5 |
+| 6 | — (F1 din planul tău, un singur `V1`) | recunoști singur ce merită o unealtă | 3/5 |
+| 7–13 | — (F2–F5, U1 după `angular-api-calls` 8a–8e) | tipul îl alegi tu; apoi doar problema sau doar sarcina | 3/5 |
+| 14–28 | lecția scrisă la începutul fiecărui pas | doar sarcina | 3–4/5 |
 
 ## Pe disc
 
@@ -69,4 +97,3 @@ Fiecare proiect e repo separat (`git -C agentic-online-school …`); lista albă
 - Git Bash pentru toate comenzile; `mvn`, nu `mvnw`; Docker Desktop pornit înainte de `mvn verify` și de `docker compose`.
 - MySQL-ul din `solar-sync-broker` și cel din `agentic-online-school` folosesc același port (3307): unul singur pornit.
 
-Fișa se completează săptămânal, după lecțiile făcute.
