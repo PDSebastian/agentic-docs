@@ -11,7 +11,7 @@ Fiecare pas are aceeași ordine:
 5. **Prompt** și **Gata când**: comenzi pe care le rulezi tu.
 6. **Ce ai învățat să faci singur data viitoare**: o frază.
 
-La pașii 1 și 2 ți se spune exact ce scoți. La pașii 3, 7, 8, 11, 12 primești problema și exemplul, iar tipul uneltei îl alegi tu. La 4, 9, 15 primești doar problema. De la pasul 6 încolo, tot mai des primești doar sarcina și decizi tu dacă îți trebuie o unealtă nouă. „Gata când” îți verifică și alegerea.
+La pașii 1 și 2 ți se spune exact ce scoți. La pașii 3, 7, 8, 11, 12 primești problema și exemplul, iar tipul uneltei îl alegi tu. La 4 primești problema și sursa (`guard.py`-ul tău), la 9 și 15 doar problema. De la pasul 6 încolo, tot mai des primești doar sarcina și decizi tu dacă îți trebuie o unealtă nouă. „Gata când” îți verifică și alegerea.
 
 Unde un pas începe cu „Înainte: lecția …”, nu-l începi până n-ai făcut lecția cu Bogdan.
 
@@ -37,11 +37,12 @@ Promptul e ținta: îl spui cu cuvintele tale. Comenzile: Git Bash, din folderul
 
 ## Pregătirea (o dată)
 
-Nu scoți nicio unealtă aici. Claude trebuie să știe unde lucrează: ce proiect e modelul (îl citește, nu scrie în el) și ce proiecte construiești.
+Aici nu scoți nimic din `agentic-online-shop`: scrii harta, adică `CLAUDE.md`, pentru trusă și pentru `solar-sync-broker`. O scrii pentru că, fără ea, Claude nu știe că `agentic-online-shop` e modelul (îl citește, nu scrie în el) și ce proiecte construiești, așa că poate scrie în model. Harta nu vine din shop: o scrii pentru folderul tău.
 
 **De mână**
 
-- [ ] Remote-ul trusei: `git remote set-url origin <adresa cu agentic-toolkit>`.
+- [ ] Numele trusei: pe GitHub, repo-ul e deja redenumit din `mycode-toolkit` în `agentic-toolkit` (adresa veche doar redirecționează). Dacă în Settings → General → Repository name apare încă `mycode-toolkit`, îl schimbi acolo în `agentic-toolkit`. Apoi, în folderul de lucru: `git remote set-url origin https://github.com/PDSebastian/agentic-toolkit.git`.
+- [ ] Python pentru hook-uri: în Git Bash, `python --version` → `Python 3.…`. Dacă nu găsește comanda sau deschide Microsoft Store: instalezi Python 3 de pe python.org, cu „Add python.exe to PATH” bifat, oprești aliasurile `python.exe` și `python3.exe` (Settings → Apps → Advanced app settings → App execution aliases) și redeschizi Git Bash.
 - [ ] Proiectele vechi ies din cale: `mkdir ../proiecte-vechi`, apoi `mv online-school online-shop ../proiecte-vechi/`. `solar-sync-broker/` rămâne.
 - [ ] Clonezi înăuntru: `git clone https://github.com/PDSebastian/agentic-online-shop` (la fel `-school` și `-library`).
 - [ ] Oprești atribuirea, în `~/.claude/settings.json`: `"attribution": { "commit": "", "pr": "" }`.
@@ -51,16 +52,17 @@ Nu scoți nicio unealtă aici. Claude trebuie să știe unde lucrează: ce proie
 **Prin prompt** (ramura `chore/start` în trusă)
 
 - **Configurația:** „`.gitignore` devine listă albă: `/*`, apoi rămân doar `.gitignore`, `.gitattributes`, `CLAUDE.md`, `README.md`, `.claude/`, `.github/`; `.claude/settings.local.json` e ignorat. Adaugă `.gitattributes` cu `* text=auto eol=lf`. Mută `permissions` din `.claude/settings.json` în `.claude/settings.local.json`, cu `mvn` în loc de `./mvnw`; cheia `hooks` rămâne. Nu atinge niciun skill, agent sau hook.”
-- **`CONCEPTE.md`:** commit-ul `clean` a șters `docs/CONCEPTE.md`, dar trimiterile la el au rămas. Ceri una din două: fișierul înapoi, sau scoase trimiterile (`README.md`, `CLAUDE.md`, `flyway-migration`) împreună cu cele două piese care trăiau din el (`explore-concepts`, `sync-concepts.yml`).
+- **`CONCEPTE.md`:** commit-ul `clean` a șters `docs/CONCEPTE.md`, dar trimiterile la el au rămas. Fișierul nu mai e folosit în curs, deci scoți trimiterile și ce trăia din el: „Scoate trimiterile la `docs/CONCEPTE.md` din `README.md`, `CLAUDE.md` și skill-ul `flyway-migration`. Șterge cu `git rm` skill-ul `explore-concepts` și `.github/workflows/sync-concepts.yml`, care trăiau doar din el.”
 - **Harta trusei:** „Rescrie `CLAUDE.md` pentru folderul de azi: tabelul celor patru proiecte (`solar-sync-broker` = proiectul meu; `agentic-online-shop` = modelul, din care scot uneltele, nu se modifică; `agentic-online-school` și `agentic-online-library` = de construit), cu porturile citite din `application.yaml` și din compose; `mvn`, nu `mvnw`; commit-uri Conventional Commits în engleză; fără comentarii în cod. Cel mult 60 de rânduri, fără lista pieselor din `.claude/`.”
 - **Harta proiectului tău** (ramura `docs/claude-map` în `solar-sync-broker`): „Citește codul din `solar-sync-broker-api` și `openapi.yaml` din `-docs` și scrie `solar-sync-broker/CLAUDE.md`: doar convențiile care se văd în cod (pachetele unui feature, forma erorilor, felul testelor și baza pe care rulează, comenzile, portul, prefixul rutelor, versiunile din `pom.xml`, ramura principală). La fiecare rând, un fișier în care se vede. Cel mult 40 de rânduri.”
 
 **Gata când**
 
-- `git remote -v` → `agentic-toolkit`; `git status --short` → gol, cu cele patru proiecte înăuntru;
+- `git remote -v` → `https://github.com/PDSebastian/agentic-toolkit.git`; `git status --short` → gol, cu cele patru proiecte înăuntru;
+- `python --version` → `Python 3.…`;
 - `git check-ignore -v .claude/settings.local.json` → arată regula;
 - `grep -c '"permissions"' .claude/settings.json` → `0`; sesiune nouă, `/hooks` → `guard.py` și `secret_scan.py` sunt încă acolo;
-- `git grep -n CONCEPTE` → nimic (sau fișierul e la loc);
+- `git grep -n -E 'CONCEPTE|explore-concepts|sync-concepts'` → nimic; `ls .claude/skills | wc -l` → `9`;
 - `wc -l CLAUDE.md` → cel mult 60; `wc -l solar-sync-broker/CLAUDE.md` → cel mult 40;
 - `git log -1 --format=%B` pe commit-ul de start → fără `Co-Authored-By`.
 
@@ -90,19 +92,19 @@ Nu scoți nicio unealtă aici. Claude trebuie să știe unde lucrează: ce proie
 
 **Prompt (solar):** sesiune nouă: „Pune `POST /api/v1/users` din `solar-sync-broker` lângă pașii din `spring-endpoint`: pentru fiecare pas, fișierele care îl acoperă și commit-ul lor. Ce pas lipsește?”
 
-**Prompt (school, ramura `feat/f1-courses`):** întâi harta: „Scrie `agentic-online-school/CLAUDE.md`: convențiile din scheletul lui și din `online-school-docs`; ce lipsește din schelet (pachetele unui feature, numele, mesajele de commit) ia din `dba80c1` și `7d8ddc7` din `agentic-online-shop`, fiindcă e același stack; porturile acestui proiect. Cel mult 30 de rânduri.” Apoi: „Cu `spring-endpoint`, fă din F1 (`online-school-docs/FEATURES.md`) doar migrarea, entitatea, repository-ul și serviciile cu teste unit. Fără controller, fără teste de integrare.”
+**Prompt (school, ramura `feat/f1-courses`):** întâi harta, în commit-ul ei: „Scrie `agentic-online-school/CLAUDE.md`: convențiile din scheletul lui și din `online-school-docs`; ce lipsește din schelet (pachetele unui feature, numele, mesajele de commit) ia din `dba80c1` și `7d8ddc7` din `agentic-online-shop`, fiindcă e același stack; porturile acestui proiect. Fără forma erorilor: proiectul n-are încă controller. Cel mult 30 de rânduri. Comite doar harta, cu mesajul `docs: add project map`.” Forma erorilor intră în hartă abia la pasul 16, cu controllerul, după lecția `ProblemDetail` (regula 5 din `README.md`). Apoi, pe aceeași ramură: „Cu `spring-endpoint`, fă din F1 (`online-school-docs/FEATURES.md`) doar migrarea, entitatea, repository-ul și serviciile cu teste unit. Fără controller, fără teste de integrare.”
 
 Înainte de `docker compose`: MySQL-ul din `solar-sync-broker` oprit (același port, 3307); în `online-school-ops`, `cp .env.example .env` și parola de root în locul `<parola-root>`, scrisă de tine.
 
-**Prompt (library, ramura `feat/f1-books`):** „Copiază harta din school în `agentic-online-library/CLAUDE.md`, cu numele și porturile ei. Apoi fă partea 1 din F1 din `online-library-docs/FEATURES.md`.” Atât. Data vine dintr-un `Clock` injectat; MySQL 3308, API 8070.
+**Prompt (library, ramura `feat/f1-books`):** „Copiază harta din school în `agentic-online-library/CLAUDE.md`, cu numele și porturile ei; comite-o cu `docs: add project map`. Apoi fă partea 1 din F1 din `online-library-docs/FEATURES.md`.” Atât; MySQL 3308, API 8070. `Clock`-ul injectat nu i-l spui tu: e regula proiectului library, scrisă în F1 la „Nou față de online-school”. Dacă skill-ul îl citește de acolo, nu e ceva explicat în plus față de school.
 
 **Gata când:**
 
 - `grep -nE "ProblemDetail|Testcontainers|Keycloak|springdoc|javaagent" .claude/skills/spring-endpoint/SKILL.md` → nimic; `ls .claude/skills | grep -c new-spring-feature` → `0`;
 - sesiune nouă, „vreau un endpoint nou în agentic-online-school, F1 din `FEATURES.md`” → apare `Skill(spring-endpoint)` fără să-l numești; oprești cu Esc;
 - solar: fișierele din răspuns sunt cele din `git show --stat 514c164`; pasul „teste cu login” e acoperit de `UserControllerIntegrationTests`: `mvn test -Dtest=UserControllerIntegrationTests` (din `solar-sync-broker-api`) → `Tests run: 13, Failures: 0`;
-- school, din `online-school-api`: `mvn test` → `BUILD SUCCESS`; `mvn spring-boot:run` → în log, `Successfully applied 1 migration`; `git log --oneline main..` → două commit-uri (migrare + entitate + repository; servicii + teste), Conventional Commits, fără `Co-Authored-By`; `find src -name "*Controller*"` → nimic;
-- library, din `online-library-api`: aceleași patru comenzi; dacă i-ai explicat ceva în plus față de school, acel lucru lipsește din skill: repari skill-ul, nu codul, și repeți;
+- school, din `online-school-api`: `mvn test` → `BUILD SUCCESS`; întâi, din `online-school-ops`, `docker compose down -v && docker compose up -d --wait` (bază goală), apoi `mvn spring-boot:run` → în log, `Successfully applied 1 migration` (dacă baza avea deja V1, `is up to date` e la fel de bine); `git log --format=%s main..` → `docs: add project map` și două `feat(courses): …` (migrare + entitate + repository; servicii + teste); numeri doar codul: `git log --format=%s main.. | grep -c '^feat(courses)'` → `2`; Conventional Commits, fără `Co-Authored-By`; `find src -name "*Controller*"` → nimic;
+- library, din `online-library-api`: aceleași comenzi (din `online-library-ops` pentru compose), cu `feat(books)` → `2`; dacă i-ai explicat ceva în plus față de school, acel lucru lipsește din skill: repari skill-ul, nu codul, și repeți;
 - output-ul lui `mvn test` lipit în descrierea fiecărui PR.
 
 **La tine prinde:** commit-urile cu mai multe lucruri deodată („update”, `5351982`): skill-ul cere un commit pe pas.
@@ -131,15 +133,16 @@ Nu scoți nicio unealtă aici. Claude trebuie să știe unde lucrează: ce proie
 - Subagent, nu skill: are context propriu (nu vede ce a gândit sesiunea care a scris codul) și doar citește (`tools: Read, Grep, Glob`). Un skill ar rula în aceeași sesiune care a scris.
 - Ce rămâne în model: rolurile din Keycloak, numele `Role`, `Permission`, `AuthSupport`. La tine sunt `UserPermissions`, `RolePermissions`, `LoginTestHelper`: le ia din `CLAUDE.md`.
 
-**Prompt (trusa, ramura `feat/reviewer`):** „Redenumește cu `git mv` agentul `spring-reviewer` în `reviewer`: doar citește (`tools: Read, Grep, Glob`); `skills: [spring-endpoint]`. Verificările le scoate din `deff11d`, `6834631`, `74f6ad7` și `dba80c1` din `agentic-online-shop`: fiecare șir din `hasAuthority('…')` e numele unei valori din enum-ul de permisiuni; fiecare rol are testul permisiunilor lui; fiecare rută protejată are test cu login real (fără token, rol greșit, rol bun); entitatea e la fel ca migrarea; codul e la fel ca `openapi.yaml` al proiectului. Numele enum-ului, forma erorilor și baza testelor le ia din `CLAUDE.md`-ul proiectului. Raport cu `fișier:linie`; nu repară.”
+**Prompt (trusa, ramura `feat/reviewer`):** „Redenumește cu `git mv` agentul `spring-reviewer` în `reviewer`: doar citește (`tools: Read, Grep, Glob`); `skills: [spring-endpoint]`. Verificările le scoate din `deff11d`, `6834631`, `74f6ad7` și `dba80c1` din `agentic-online-shop`: fiecare șir din `hasAuthority('…')` e numele unei valori din enum-ul de permisiuni; fiecare rol are testul permisiunilor lui; fiecare rută protejată are test cu login real (fără token, rol greșit, rol bun); entitatea e la fel ca migrarea; codul e la fel ca `openapi.yaml` al proiectului. Numele enum-ului, forma erorilor și baza testelor le ia din `CLAUDE.md`-ul proiectului. Ce nu există încă în proiect (enum de permisiuni, controller, teste cu login) apare în raport ca „nu se aplică încă”, fără să inventeze. `description` spune când se folosește: ori de câte ori cer să fie verificat cod, chiar dacă nu-l numesc. Raport cu `fișier:linie`; nu repară.”
 
 **Gata când:**
 
 - `head -8 .claude/agents/reviewer.md` → `tools: Read, Grep, Glob` și `skills: [spring-endpoint]`; `ls .claude/agents | grep -c spring-reviewer` → `0`;
 - sesiune nouă, „verifică pachetul users din solar-sync-broker” → apare `reviewer(…)` fără să-l numești;
-- greșeala ta, fără commit: „în `HouseController` schimbă `HOUSE_VIEW` în `HOUSE_READ`”; sesiune nouă, „dă-i lui `reviewer` tot `solar-sync-broker-api`” → o numește, cu `fișier:linie`; `git -C solar-sync-broker status --short` → doar fișierul tău; apoi `git -C solar-sync-broker restore .`;
+- greșeala ta, fără commit: „În `HouseController.java` schimbă doar, la linia 33, `HOUSE_VIEW` în `HOUSE_READ`; niciun alt fișier, fără commit.” Înainte de `reviewer`: `git -C solar-sync-broker status --short` → un singur fișier, `HouseController.java`; altfel cureți (mai jos) și repeți. Sesiune nouă, „dă-i lui `reviewer` tot `solar-sync-broker-api`” → o numește, cu `fișier:linie`. Curățenia: `git -C solar-sync-broker restore .`, apoi `git -C solar-sync-broker clean -n` (arată fișierele netracked) și, dacă apare ceva, `git -C solar-sync-broker clean -f`;
 - același prompt, fără greșeală: raportul numește `UserController.java:34` și `:40` (`'user:manage'`); verifici tu: `grep -rn "hasAuthority('" src/main | grep -v "hasAuthority('[A-Z_]*')"` (din `solar-sync-broker-api`) → exact acele două rânduri. Raportul spune și ce rute protejate n-au test cu login: lista o păstrezi pentru pasul 6;
-- school și library: „dă-i lui `reviewer` migrarea și entitatea, față de `STRUCTURA_BD.md`” → raport cu `fișier:linie`; `git -C agentic-online-school status --short` și `git -C agentic-online-library status --short` → goale.
+- school, greșeala ta, fără commit: „În `Course.java` schimbă doar `length = 120` în `length = 200` la `title`; niciun alt fișier, nicio migrare, fără commit.” Înainte de `reviewer`: `git -C agentic-online-school status --short` → un singur fișier, `Course.java`. Sesiune nouă, „dă-i lui `reviewer` migrarea și entitatea din `agentic-online-school`, față de `STRUCTURA_BD.md`” → numește `Course.java` (200 față de `VARCHAR(120)` din `V1__create_courses.sql` și `STRUCTURA_BD.md`), cu `fișier:linie`, nu migrarea; la permisiuni și teste cu login spune „nu se aplică încă”. Curățenia: `git -C agentic-online-school restore .`, `git -C agentic-online-school clean -n`, apoi `clean -f` dacă a apărut ceva; `git -C agentic-online-school status --short` → gol;
+- library, fără greșeală: „dă-i lui `reviewer` migrarea și entitatea din `agentic-online-library`, față de `STRUCTURA_BD.md`” → raport cu `fișier:linie`; `git -C agentic-online-library status --short` → gol.
 
 **La tine prinde:** „reparat” scris de agent nu e reparat. Raportul îl compari cu `grep`, nu îl crezi.
 
@@ -180,11 +183,13 @@ Nu scoți nicio unealtă aici. Claude trebuie să știe unde lucrează: ce proie
 
 ---
 
-## Pasul 4 — garda de git: primești doar problema
+## Pasul 4 — garda de git, din `guard.py`-ul tău
+
+Acum faci o gardă de git din `guard.py`-ul tău, pentru că modelul n-are una: istoria lui e direct pe `main`, deci n-o cauți în `agentic-online-shop`. Tipul îl alegi tu.
 
 **Problema:** în PR #5, cele patru commit-uri din 13 dec. au mesaje ca `fix flyway migration`: nu sunt Conventional Commits. `master` din `solar-sync-broker` nu e protejat, iar în trusă lucrezi direct pe `main` (`243862e`). Vrei ca agentul să nu mai poată face `commit` sau `push` pe `main` / `master`, nici `push --force`, nici commit cu un mesaj care nu e Conventional Commits, inclusiv când comanda e `git -C <folder> …`.
 
-**Ce scoți și din ce:** decizi tu. În model nu există o gardă de git (istoria lui e direct pe `main`). Caută ce ai deja în trusă.
+**Ce scoți și din ce:** din `guard.py`, care e deja în trusă; tipul îl decizi tu, după tabelul din capul fișei.
 
 **Unde o aplici:** `solar-sync-broker` (`master`), `agentic-online-school` (`main`).
 
@@ -688,3 +693,4 @@ Nu scoți nicio unealtă aici. Claude trebuie să știe unde lucrează: ce proie
 
 ---
 
+Fișa se completează săptămânal, după lecțiile făcute.

@@ -26,11 +26,11 @@ De la pasul 7 încolo, numele uneltei e răspunsul pe care îl verifică „Gata
 
 | Pas | Ce scoți / ce faci | Din (model) | Unde o aplici |
 |---|---|---|---|
-| Pregătirea | hărțile `CLAUDE.md` | — | trusa, solar |
+| Pregătirea | hărțile `CLAUDE.md` | — (nu vin din model: le scrii pentru folderul tău) | trusa, solar |
 | 1 | skill `spring-endpoint` | `dba80c1`, `7d8ddc7`, `3be7d84`, `74f6ad7` | solar (`POST /api/v1/users`), school (`Course`), library (`Book`) |
 | 2 | subagent `reviewer` | `deff11d`, `6834631`, `74f6ad7`, `dba80c1` | solar (cele 14 `hasAuthority`), school, library |
 | 3 | garda de secrete (tipul îl alegi tu) | `9642335`, `.gitignore`, `.env.example` | solar (`application.yml`), library (`.env`) |
-| 4 | garda de git (doar problema) | — (din `guard.py`) | solar, school |
+| 4 | garda de git (tipul îl alegi tu) | — (modelul n-are una; din `guard.py`) | solar, school |
 | 5 | lecția `spring-flyway` ex. 4–8 | — | `spring-flyway` |
 | 6 | închizi F1, un singur `V1__schema.sql` (doar sarcina) | — | solar, PR #5 |
 | 7 | garda de migrări | `db/migration` V1–V6, `1ca15cc` | solar F2, school, library |
@@ -64,7 +64,7 @@ De la pasul 7 încolo, numele uneltei e răspunsul pe care îl verifică „Gata
 | 1 | — (Flyway V1, JPA, Mockito, `Clock` injectat; Boot 4.1 din lecția `spring-flyway`) | skill scos dintr-un exemplu din model, folosit pe un proiect gol | 2/5 |
 | 2 | — | subagent care doar citește, probat cu o greșeală pusă de tine | 2/5 |
 | 3 | — | hook ales de tine, care chiar blochează | 2/5 |
-| 4 | — | unealtă fără exemplu în model: sursa și tipul le alegi tu | 3/5 |
+| 4 | — | unealtă fără exemplu în model: o faci din `guard.py`, tipul îl alegi tu | 3/5 |
 | 5 | `spring-flyway` ex. 4–8 (cu Bogdan) | — | 2/5 |
 | 6 | — (F1 din planul tău, un singur `V1`) | recunoști singur ce merită o unealtă | 3/5 |
 | 7–13 | — (F2–F5, U1 după `angular-api-calls` 8a–8e) | tipul îl alegi tu; apoi doar problema sau doar sarcina | 3/5 |
@@ -88,12 +88,14 @@ Fiecare proiect e repo separat (`git -C agentic-online-school …`); lista albă
 
 ## Ce ai deja
 
-- 10 skill-uri, 4 agenți, 2 hook-uri Python, CI de validare. Rămân cum sunt; o piesă e reluată doar la pasul unde apare nevoia ei. În fișa de acum: `new-spring-feature` → `spring-endpoint` (pasul 1), `spring-reviewer` → `reviewer` (pasul 2), `secret_scan.py` → `guard-secrets` (pasul 3) și `guard.py` → `guard-git` (pasul 4); conținutul nou vine din model, numele vechi pleacă cu `git mv`.
+- 10 skill-uri, 4 agenți, 2 hook-uri Python, CI de validare. La pregătire pleacă `explore-concepts` și `sync-concepts.yml` (trăiau din `docs/CONCEPTE.md`, care nu mai e în curs). Restul rămân cum sunt; o piesă e reluată doar la pasul unde apare nevoia ei. În fișa de acum: `new-spring-feature` → `spring-endpoint` (pasul 1), `spring-reviewer` → `reviewer` (pasul 2), `secret_scan.py` → `guard-secrets` (pasul 3) și `guard.py` → `guard-git` (pasul 4); conținutul nou vine din model, numele vechi pleacă cu `git mv`.
 - Două piese pe aceeași sarcină nu rămân: una singură, cu `git mv`.
 - Dacă un skill vechi îți strică un pas (se încarcă și spune altceva decât `CLAUDE.md`-ul proiectului), îi pui prin prompt `disable-model-invocation: true` în frontmatter și îl notezi în PR. Atât, până la pasul lui.
 
 ## Windows
 
 - Git Bash pentru toate comenzile; `mvn`, nu `mvnw`; Docker Desktop pornit înainte de `mvn verify` și de `docker compose`.
+- Hook-urile rulează cu `python`: în Git Bash, `python --version` → `Python 3.…`. Dacă nu merge, instalezi Python 3 de pe python.org, cu „Add python.exe to PATH”, și oprești aliasurile Microsoft Store pentru `python.exe` și `python3.exe` (pașii la Pregătire, în `PASI.md`).
 - MySQL-ul din `solar-sync-broker` și cel din `agentic-online-school` folosesc același port (3307): unul singur pornit.
 
+Fișa se completează săptămânal, după lecțiile făcute.
