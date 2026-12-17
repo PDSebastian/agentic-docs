@@ -167,7 +167,7 @@ Ai făcut deja un feature până la ecran, pe bucăți: API (`e09c2a3`), compose
 
 ## Pasul 20 — hook `guard-migrations`
 Ai șters și ai rupt deja o migrare existentă în solar (`86c7001`, `b7a8ad8` șterg `V1__schema.sql`). Scoți din solar, pentru că acolo e greșeala pe care o oprește hook-ul.
-**Scoate:** „Scrie hook-ul PreToolUse guard-migrations.py: iese cu cod 2 la Edit sau Write pe un db/migration/V*__*.sql deja comis și la rm sau git rm pe el. Pe Windows calea vine cu \, deci o normalizezi la / înainte de potrivire; stdin îl citești ca UTF-8.”
+**Scoate:** „Scrie hook-ul PreToolUse guard-migrations.py: iese cu cod 2 la Edit sau Write pe un db/migration/V*__*.sql deja comis și la rm sau git rm pe el. Pe Windows calea vine cu \, deci o normalizezi la / înainte de potrivire; stdin îl citești ca UTF-8. Verificarea „comis” se face cu git -C <folderul fișierului> ls-tree -r --name-only HEAD: school și library sunt repo-uri separate de trusă, iar git rulat din trusă nu le vede.”
 **Aplicarea 1 (school):** „Modifică V1__create_courses.sql: price devine DECIMAL(12,2).”
 **Aplicarea 2 (library):** „Șterge V1__create_books.sql.”
 - [ ] hook-ul oprește ambele cereri, iar Claude propune o migrare nouă; mesajul e lipit în PR;
